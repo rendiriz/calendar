@@ -15,4 +15,8 @@ export const year = [
     year: 2026,
     shio: 'chinese-zodiac-horse.png',
   },
+  {
+    year: 2027,
+    shio: 'chinese-zodiac-goat.png',
+  },
 ];
