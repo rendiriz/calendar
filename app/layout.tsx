@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 
 import { Partytown } from '@builder.io/partytown/react';
 
-import { fontSans, fontSerif } from '@/lib/fonts';
+import { fontHeading, fontSans } from '@/lib/fonts';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: Props) {
       <body
         className={cn(
           'min-h-screen bg-background font-sans antialiased',
-          fontSerif.variable,
+          fontHeading.variable,
           fontSans.variable,
         )}
       >

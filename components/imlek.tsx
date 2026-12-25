@@ -5,6 +5,7 @@ import localFont from 'next/font/local';
 
 import { X } from 'lucide-react';
 
+import { holidayLabel, MonthCard, MonthGrid } from '@/components/month-card';
 import { almanac } from '@/data/almanac-2027';
 import { cn } from '@/lib/utils';
 import type { AlmanacDay } from '@/types/almanac';
@@ -32,14 +33,6 @@ const months = Array.from({ length: 12 }, (_, i) => {
   };
 });
 
-function holidayLabel(item: Holiday) {
-  return (
-    (item.status === 'holiday' ? 'Libur nasional' : 'Cuti bersama') +
-    ' · ' +
-    item.description
-  );
-}
-
 function Dot({ rating }: { rating: AlmanacDay['rating'] }) {
   return (
     <span
@@ -58,7 +51,7 @@ function Details({ day, holiday }: { day: AlmanacDay; holiday?: Holiday }) {
     <>
       <h2
         id="date-title"
-        className="pr-8 font-serif text-2xl font-bold"
+        className="pr-8 font-heading text-2xl font-bold"
       >
         {date.toLocaleDateString('id-ID', { dateStyle: 'full' })}
       </h2>
@@ -117,17 +110,15 @@ export default function Imlek({ holidays }: { holidays: Holiday[] }) {
           ))}
         </div>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <MonthGrid>
         {months.map(({ name, offset, days }, i) => {
           const events = holidays.filter((item) => item.month === i + 1);
           return (
-            <section
+            <MonthCard
               key={name}
-              className="rounded-2xl border p-3 shadow-sm sm:p-4"
+              name={name}
+              events={events}
             >
-              <h2 className="mb-4 text-center font-serif text-xl font-semibold">
-                {name}
-              </h2>
               <div className="grid grid-cols-7 gap-y-1 text-center">
                 {['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map((d) => (
                   <span
@@ -179,26 +170,10 @@ export default function Imlek({ holidays }: { holidays: Holiday[] }) {
                   );
                 })}
               </div>
-              {events.length > 0 && (
-                <ul className="mt-3 space-y-1 border-t pt-3 text-xs leading-relaxed">
-                  {events.map((item) => (
-                    <li
-                      key={item.day}
-                      className={
-                        item.status === 'holiday'
-                          ? 'text-red-800'
-                          : 'text-emerald-800'
-                      }
-                    >
-                      {item.day} · {holidayLabel(item)}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
+            </MonthCard>
           );
         })}
-      </div>
+      </MonthGrid>
       <p className="mt-6 text-center text-xs text-slate-600">
         Sumber almanak · Sinar Mas Land Calendar 2027
       </p>

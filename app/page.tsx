@@ -8,7 +8,7 @@ export default function HomePage() {
   return (
     <>
       <main className="mx-auto w-full max-w-4xl px-4 py-8">
-        <h1 className="mb-8 font-serif text-5xl font-extrabold">Kalender</h1>
+        <h1 className="mb-8 font-heading text-5xl font-extrabold">Kalender</h1>
 
         {year.map((item) => (
           <Link

@@ -1,10 +1,9 @@
-import { Marcellus, Inter } from 'next/font/google';
+import { Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 
-export const fontSerif = Marcellus({
-  weight: ['400'],
-  style: ['normal'],
-  subsets: ['latin'],
-  variable: '--font-serif',
+export const fontHeading = localFont({
+  src: './slopsans/SlopSans.woff2',
+  variable: '--font-heading',
   display: 'swap',
 });
 

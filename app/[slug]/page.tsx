@@ -3,6 +3,7 @@ import { Info } from 'lucide-react';
 import CalendarViews from '@/components/calendar-views';
 import Footer from '@/components/footer';
 import Month from '@/components/month';
+import { MonthGrid } from '@/components/month-card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { year } from '@/data/year';
 import type { Holiday } from '@/types/holiday';
@@ -53,7 +54,7 @@ export default async function CalendarPage(props: Props) {
   return (
     <>
       <main className="mx-auto w-full max-w-7xl px-4 py-8">
-        <h1 className="mb-8 font-serif text-5xl font-extrabold">
+        <h1 className="mb-8 font-heading text-5xl font-extrabold">
           Kalender {params.slug}
         </h1>
 
@@ -75,7 +76,17 @@ export default async function CalendarPage(props: Props) {
             </Alert>
           )}
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mb-5 flex flex-wrap gap-4 text-sm">
+            <span className="flex items-center gap-2">
+              <span className="size-2 rounded-full bg-red-600" />
+              Libur nasional
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="size-2 rounded-full bg-emerald-600" />
+              Cuti bersama
+            </span>
+          </div>
+          <MonthGrid>
             {month.map((item: number) => (
               <Month
                 key={item}
@@ -84,7 +95,7 @@ export default async function CalendarPage(props: Props) {
                 holiday={monthHoliday(holiday, Number(params.slug), item + 1)}
               />
             ))}
-          </div>
+          </MonthGrid>
         </CalendarViews>
       </main>
 

@@ -2,68 +2,60 @@
 
 import { id } from 'date-fns/locale';
 
+import { MonthCard } from '@/components/month-card';
 import { Calendar } from '@/components/ui/calendar';
-import { cn } from '@/lib/utils';
 import { weekendDates } from '@/lib/weekendDates';
+import type { Holiday } from '@/types/holiday';
 
 interface Props {
   readonly year: number;
   readonly month: number;
-  readonly holiday: any;
+  readonly holiday: Holiday[];
 }
 
 export default function Month({ year, month, holiday }: Props) {
-  const nationalHoliday = holiday.filter(
-    (item: any) => item.status === 'holiday',
-  );
-  const nationalHolidaySelected = nationalHoliday.map(
-    (item: any) => new Date(item.year, item.month - 1, item.day),
-  );
-  const nationalHolidayStyle = { backgroundColor: '#f87171', color: '#fff' };
-
-  const massLeave = holiday.filter((item: any) => item.status === 'massLeave');
-  const massLeaveSelected = massLeave.map(
-    (item: any) => new Date(item.year, item.month - 1, item.day),
-  );
-  const massLeaveStyle = { backgroundColor: '#34d399', color: '#fff' };
-
-  const weekendSelected = weekendDates(year, month + 1);
-  const weekendStyle = { color: '#f87171' };
-
-  const footer = (
-    <ul className="mt-2 text-xs">
-      {holiday.map((item: any) => (
-        <li
-          key={item.day}
-          className={cn(
-            item.status === 'holiday' ? 'text-red-400' : 'text-green-400',
-          )}
-        >
-          {item.day}: {item.description}
-        </li>
-      ))}
-    </ul>
-  );
+  const start = new Date(year, month);
+  const datesFor = (status: Holiday['status']) =>
+    holiday
+      .filter((item) => item.status === status)
+      .map((item) => new Date(year, month, item.day));
 
   return (
-    <Calendar
-      disableNavigation
-      mode="multiple"
-      defaultMonth={new Date(year, month)}
-      className="flex w-full justify-center"
-      locale={id}
-      weekStartsOn={0}
-      modifiers={{
-        weekend: weekendSelected,
-        nationalHoliday: nationalHolidaySelected,
-        massLeave: massLeaveSelected,
-      }}
-      modifiersStyles={{
-        weekend: weekendStyle,
-        nationalHoliday: nationalHolidayStyle,
-        massLeave: massLeaveStyle,
-      }}
-      footer={footer}
-    />
+    <MonthCard
+      name={start.toLocaleString('id-ID', { month: 'long' })}
+      events={holiday}
+    >
+      <Calendar
+        disableNavigation
+        showOutsideDays={false}
+        mode="multiple"
+        defaultMonth={start}
+        className="p-0"
+        locale={id}
+        weekStartsOn={0}
+        classNames={{
+          month: 'w-full',
+          caption: 'sr-only',
+          table: 'w-full table-fixed',
+          head_row: 'table-row',
+          head_cell: 'pb-1 text-xs font-normal text-slate-500',
+          row: 'h-[52px]',
+          cell: 'p-0 text-center',
+          day: 'h-12 w-full rounded-lg text-sm font-semibold hover:bg-slate-100 focus-visible:outline-slate-700',
+          day_selected: 'ring-2 ring-inset ring-slate-500',
+          day_today: 'underline underline-offset-4',
+        }}
+        modifiers={{
+          weekend: weekendDates(year, month + 1),
+          nationalHoliday: datesFor('holiday'),
+          massLeave: datesFor('massLeave'),
+        }}
+        modifiersClassNames={{
+          weekend: 'text-red-600',
+          nationalHoliday: 'bg-red-50 !text-red-800',
+          massLeave: 'bg-emerald-50 !text-emerald-800',
+        }}
+      />
+    </MonthCard>
   );
 }
