@@ -1,5 +1,6 @@
 import { Info } from 'lucide-react';
 
+import CalendarViews from '@/components/calendar-views';
 import Footer from '@/components/footer';
 import Month from '@/components/month';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -56,30 +57,35 @@ export default async function CalendarPage(props: Props) {
           Kalender {params.slug}
         </h1>
 
-        {currentHoliday && (
-          <Alert
-            variant="info"
-            className="mb-8"
-          >
-            <Info className="h-4 w-4" />
-            <AlertTitle>
-              Hari ini adalah hari{' '}
-              {currentHoliday.status === 'holiday' ? 'libur' : 'cuti bersama'}
-            </AlertTitle>
-            <AlertDescription>{currentHoliday.description}</AlertDescription>
-          </Alert>
-        )}
+        <CalendarViews
+          year={params.slug}
+          holidays={holiday}
+        >
+          {currentHoliday && (
+            <Alert
+              variant="info"
+              className="mb-8"
+            >
+              <Info className="h-4 w-4" />
+              <AlertTitle>
+                Hari ini adalah hari{' '}
+                {currentHoliday.status === 'holiday' ? 'libur' : 'cuti bersama'}
+              </AlertTitle>
+              <AlertDescription>{currentHoliday.description}</AlertDescription>
+            </Alert>
+          )}
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {month.map((item: number) => (
-            <Month
-              key={item}
-              year={Number(params.slug)}
-              month={item}
-              holiday={monthHoliday(holiday, Number(params.slug), item + 1)}
-            />
-          ))}
-        </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {month.map((item: number) => (
+              <Month
+                key={item}
+                year={Number(params.slug)}
+                month={item}
+                holiday={monthHoliday(holiday, Number(params.slug), item + 1)}
+              />
+            ))}
+          </div>
+        </CalendarViews>
       </main>
 
       <div className="mt-8 border-t">
